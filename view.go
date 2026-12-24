@@ -430,7 +430,7 @@ func (a *app) versionBox(c *ui.Context) {
 func (a *app) firmwareCard(c *ui.Context) {
 	t := c.Theme()
 	d := a.selected()
-	a.card(c, 3, "Choose the firmware", fmt.Sprintf("Files for %s. 2025 and 2026 are the same firmware for different hardware batches — a wrong one is refused by the device.", zl.Series(d.Name)), func() {
+	a.card(c, 3, "Choose the firmware", fmt.Sprintf("Files for %s. A and B are for different chip batches: try B first. A wrong one is refused and nothing is installed.", zl.Series(d.Name)), func() {
 		switch {
 		case a.loadingCat:
 			ui.Row(c).Gap(10).AlignItems(ui.Center).Children(func() {

@@ -7,7 +7,7 @@ No Mac? You can do the same update with the maker's own updater: the **智联纵
 inside the WeChat app. It installs the same firmware files from the same server as the Mac app; only the route differs.
 
 What you need: a phone with WeChat, your remote (turned on, battery not low), about 10 minutes the first time.
-The screenshots below are from an iPhone in English, updating an HBTR002 (Ergo) to `HBTR002-XTE-2026`. Your remote's
+The screenshots below are from an iPhone in English, updating an HBTR002 (Ergo). Your remote's
 firmware list will show its own files (`HBTR001-…` for a Mini, `HBTR003-…` for a Keycap).
 
 **First check which firmware you need:** [Which file?](#which-file) (details in the README:
@@ -93,19 +93,19 @@ firmware shows a different name for each switch position (`HBTR002-XTE3`, `HBTR0
 
 | Your remote | Tap | Note |
 |---|---|---|
-| HBTR001-K (Kobo) | `HBTR001-E-2026(10.30)` | |
-| HBTR001 (phone edition, no suffix) | `HBTR001-E-2026(10.30)` | |
-| HBTR002-XT | `HBTR002-XTE-2026(10.30)` | |
-| HBTR003-X | `HBTR003-XTE-2026(10.30)` | One-way: there's no HBTR003-X file to go back to |
-| Any E or XTE edition | Nothing | It already works with a Kindle |
+| HBTR001-K (Kobo) | `HBTR001-E (261030-B)` | |
+| HBTR001 (phone edition, no suffix) | `HBTR001-E (261030-B)` | |
+| HBTR002-XT | `HBTR002-XTE (261030-B)` | |
+| HBTR003-X | `HBTR003-XTE (261030-B)` | You lose the phone swipe modes; to go back, install `HBTR003-X` |
+| Any E, XTE or XKE edition | Nothing | It already works with a Kindle |
 | XT01 (Xteink) | Nothing | Can't be updated |
 
-If the 2026 file is refused, use the 2025 one (see [2025 or 2026?](#2025-or-2026)). Leave the other files alone.
+If the B file is refused, use the A one (see [A or B?](#a-or-b)). Leave the other files alone.
 
 <table>
 <tr>
 <td width="33%" align="center"><img src="images/wechat/08-firmware.jpg" width="220" alt="Flash firmware tab: list of HBTR002 firmware files"></td>
-<td width="33%" align="center"><img src="images/wechat/09-confirm.jpg" width="220" alt="Confirm upgrade dialog: HBTR002-XTE-2026, 95.0 KB"></td>
+<td width="33%" align="center"><img src="images/wechat/09-confirm.jpg" width="220" alt="Confirm upgrade dialog: HBTR002-XKE (261212-B), 94.5 KB"></td>
 <td width="33%" align="center"><img src="images/wechat/10-progress.jpg" width="220" alt="Currently upgrading progress bar"></td>
 </tr>
 <tr valign="top">
@@ -121,11 +121,11 @@ If the 2026 file is refused, use the 2025 one (see [2025 or 2026?](#2025-or-2026
 Tap OK (the translation says *determine*).
 To be safe, then turn the remote **off and on** once yourself.
 
-### 2025 or 2026?
+### A or B?
 
-Most files come in a `-2025` and a `-2026` version for two production batches of the chip; you can't tell them apart
-from the outside. **Try 2026 first.** If the update stops right away with a *KEY mismatch* error
-(文件包返回错误，KEY不匹配), nothing was installed: install the 2025 file instead. If both are refused, your remote is
+Most files come in an `-A` and a `-B` version for two production batches of the chip; you can't tell them apart
+from the outside. **Try B first.** If the update stops right away with a *KEY mismatch* error
+(文件包返回错误，KEY不匹配), nothing was installed: install the A file instead. If both are refused, your remote is
 a different edition than you think; check the README tables.
 
 ## 5. Pair it with your Kindle

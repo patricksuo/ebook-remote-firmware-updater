@@ -118,7 +118,7 @@ type Firmware struct {
 	Description string `json:"description"`
 }
 
-// FileName is the decoded last path element of the URL, e.g. "HBTR002-XTE-2026(10.30).fot".
+// FileName is the decoded last path element of the URL, e.g. "HBTR002-XTE (261030-B).fot".
 func (f Firmware) FileName() string {
 	i := strings.LastIndex(f.URL, "/")
 	name := f.URL[i+1:]
@@ -187,13 +187,15 @@ func Candidates(all []Firmware, deviceName string) []Firmware {
 
 var trailingDigits = regexp.MustCompile(`\d+$`)
 
-var yearChunk = regexp.MustCompile(`-20\d\d([-(]|$)`)
+// batchLetter matches the end of a build label: "(261030-B)". Letter A is the 2025 chip batch, B the 2026 one.
+var batchLetter = regexp.MustCompile(`\((\d{6})-[A-Z]\)$`)
 
-// BuildKey identifies the program in a catalogue file, ignoring the hardware-batch year: the 2025 and 2026
-// files are the same build with a different chip KEY. "HBTR002-XTE-2026(10.30).fot" → "HBTR002-XTE(10.30)".
+// BuildKey identifies the program in a catalogue file, ignoring the hardware-batch letter: the A and B
+// files with the same date are the same build with a different chip KEY.
+// "HBTR002-XTE (261030-B).fot" → "HBTR002-XTE (261030)".
 func BuildKey(fileName string) string {
 	n := strings.TrimSuffix(fileName, ".fot")
-	return yearChunk.ReplaceAllString(n, "$1")
+	return batchLetter.ReplaceAllString(n, "($1)")
 }
 
 // variantAliases maps a BLE-name variant to the firmware variant, per series. The HBTR002-XTE firmware
@@ -217,10 +219,10 @@ func Variant(deviceName string) string {
 	return v
 }
 
-var fileVariant = regexp.MustCompile(`^[^-]+-([A-Za-z]+)(?:-|\(|$)`)
+var fileVariant = regexp.MustCompile(`^[^-(]+-([A-Za-z]+)(?:[-( ]|$)`)
 
-// FileVariant is the variant in a catalogue file name: "HBTR002-X-2026(11.01).fot" → "X",
-// "HBTR002-KD.fot" → "KD", "HBTR001-2025-长按….fot" → "" (no variant).
+// FileVariant is the variant in a catalogue file name: "HBTR002-X (261224-B).fot" → "X",
+// "HBTR001-K 小键长按锁屏 (260806-B).fot" → "K", "HBTR001 小键… (260803-A).fot" → "" (no variant).
 func FileVariant(f Firmware) string {
 	if m := fileVariant.FindStringSubmatch(f.DisplayName()); m != nil {
 		return strings.ToUpper(m[1])

@@ -2,179 +2,206 @@
   "firmwares": [
     {
       "version": "v1.0.0",
-      "date": "2026-08-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-2025-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE5%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99.fot",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%895%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99%20%28260803-A%29.fot",
       "size": 93696,
-      "description": "固件1"
+      "description": "HBTR001 小键长按5秒重置蓝牙 (260803-A)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-08-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-2026-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE5%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99.fot",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%895%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99%20%28260803-B%29.fot",
       "size": 93696,
-      "description": "固件2"
+      "description": "HBTR001 小键长按5秒重置蓝牙 (260803-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-08-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K-2025-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE5%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99.fot",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-E%20%28261030-A%29.fot",
+      "size": 95232,
+      "description": "HBTR001-E (261030-A)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-E%20%28261030-B%29.fot",
+      "size": 95232,
+      "description": "HBTR001-E (261030-B)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%895%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99%20%28260803-A%29.fot",
       "size": 94208,
-      "description": "固件3"
+      "description": "HBTR001-K 小键长按5秒重置蓝牙 (260803-A)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-08-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K-2026-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE5%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99.fot",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%895%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99%20%28260803-B%29.fot",
       "size": 94208,
-      "description": "固件4"
+      "description": "HBTR001-K 小键长按5秒重置蓝牙 (260803-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-08-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-XT-2025-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE5%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99.fot",
-      "size": 97280,
-      "description": "固件5"
-    },
-    {
-      "version": "v1.0.0",
-      "date": "2026-08-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-XT-2026-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE5%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99.fot",
-      "size": 97280,
-      "description": "固件6"
-    },
-    
-    {
-      "version": "v1.0.0",
-      "date": "2026-08-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-KD-2026.fot",
-      "size": 97280,
-      "description": "固件11"
-    },
-
-    {
-      "version": "v1.0.0",
-      "date": "2026-08-06",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K-2025-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE%E9%94%81%E5%B1%8F.fot",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%89%E9%94%81%E5%B1%8F%20%28260806-A%29.fot",
       "size": 93696,
-      "description": "固件17"
+      "description": "HBTR001-K 小键长按锁屏 (260806-A)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-08-06",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K-2026-%E9%95%BF%E6%8C%89%E5%B0%8F%E6%8C%89%E9%94%AE%E9%94%81%E5%B1%8F.fot",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-K%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%89%E9%94%81%E5%B1%8F%20%28260806-B%29.fot",
       "size": 93696,
-      "description": "固件18"
+      "description": "HBTR001-K 小键长按锁屏 (260806-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-08-13",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP.fot",
-      "size": 99840,
-      "description": "固件19"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-XT%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%895%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99%20%28260803-A%29.fot",
+      "size": 97280,
+      "description": "HBTR001-XT 小键长按5秒重置蓝牙 (260803-A)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-09-03",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-KD.fot",
-      "size": 99840,
-      "description": "固件20"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-XT%20%E5%B0%8F%E9%94%AE%E9%95%BF%E6%8C%895%E7%A7%92%E9%87%8D%E7%BD%AE%E8%93%9D%E7%89%99%20%28260803-B%29.fot",
+      "size": 97280,
+      "description": "HBTR001-XT 小键长按5秒重置蓝牙 (260803-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-09-19",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMM.fot",
-      "size": 101888,
-      "description": "固件21"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-E%20%28261201-B%29.fot",
+      "size": 97792,
+      "description": "HBTR002-E (261201-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-12",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMM%E6%96%B0%E7%89%88%E6%9C%AC.fot",
-      "size": 101888,
-      "description": "固件24"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-KD%20%28261205-B%29.fot",
+      "size": 94208,
+      "description": "HBTR002-KD (261205-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-14",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP%E6%96%B0%E7%89%88%E6%9C%AC.fot",
-      "size": 101888,
-      "description": "固件25"
-    },
-    
-    {
-      "version": "v1.0.0",
-      "date": "2026-10-26",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-XTE-2026%2810.30%29.fot",
-      "size": 101888,
-      "description": "固件34"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-X%20%28261224-A%29.fot",
+      "size": 100864,
+      "description": "HBTR002-X (261224-A)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-26",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-XTE-2025%2810.30%29.fot",
-      "size": 101888,
-      "description": "固件35"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-X%20%28261224-B%29.fot",
+      "size": 100864,
+      "description": "HBTR002-X (261224-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-30",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP-kindle%E6%96%B0%E7%89%88%E6%9C%AC-261030.fot",
-      "size": 101888,
-      "description": "固件36"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-XKE%20%28261212-B%29.fot",
+      "size": 96768,
+      "description": "HBTR002-XKE (261212-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-30",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-E-2025%2810.30%29.fot",
-      "size": 101888,
-      "description": "固件37"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-XTE%20%28261030-A%29.fot",
+      "size": 97280,
+      "description": "HBTR002-XTE (261030-A)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-30",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR001-E-2026%2810.30%29.fot",
-      "size": 101888,
-      "description": "固件38"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-XTE%20%28261030-B%29.fot",
+      "size": 97280,
+      "description": "HBTR002-XTE (261030-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-30",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-XTE-2026%2810.30%29.fot",
-      "size": 101888,
-      "description": "固件39"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-E%20%28261201-B%29.fot",
+      "size": 97280,
+      "description": "HBTR003-E (261201-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-30",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-XTE-2025%2810.30%29.fot",
-      "size": 101888,
-      "description": "固件40"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-KD%20%28261205-B%29.fot",
+      "size": 98304,
+      "description": "HBTR003-KD (261205-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-10-31",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP-Kindle-20261030.fot",
-      "size": 101888,
-      "description": "固件41"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-X%20%28261104-A%29.fot",
+      "size": 101376,
+      "description": "HBTR003-X (261104-A)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-11-01",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-X-2025%2811.01%29.fot",
-      "size": 101888,
-      "description": "固件42"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-X%20%28261129-B%29.fot",
+      "size": 101376,
+      "description": "HBTR003-X (261129-B)"
     },
     {
       "version": "v1.0.0",
-      "date": "2026-11-01",
-      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR002-X-2026%2811.01%29.fot",
-      "size": 101888,
-      "description": "固件43"
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-XTE%20%28261030-A%29.fot",
+      "size": 96768,
+      "description": "HBTR003-XTE (261030-A)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/HBTR003-XTE%20%28261030-B%29.fot",
+      "size": 96768,
+      "description": "HBTR003-XTE (261030-B)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMM%20%28261104-A%29.fot",
+      "size": 100352,
+      "description": "Smart 1-EMM (261104-A)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMM%20%28261104-B%29.fot",
+      "size": 100352,
+      "description": "Smart 1-EMM (261104-B)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP%20P%E6%A1%A3Kindle%E7%89%88%20%28261109-A%29.fot",
+      "size": 100864,
+      "description": "Smart 1-EMP P档Kindle版 (261109-A)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP%20P%E6%A1%A3Kindle%E7%89%88%20%28261109-B%29.fot",
+      "size": 103936,
+      "description": "Smart 1-EMP P档Kindle版 (261109-B)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP%20P%E6%A1%A3%E7%94%B5%E8%84%91%E7%89%88%20%28261104-A%29.fot",
+      "size": 101376,
+      "description": "Smart 1-EMP P档电脑版 (261104-A)"
+    },
+    {
+      "version": "v1.0.0",
+      "date": "2026-12-24",
+      "url": "https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/Smart%201-EMP%20P%E6%A1%A3%E7%94%B5%E8%84%91%E7%89%88%20%28261104-B%29.fot",
+      "size": 103936,
+      "description": "Smart 1-EMP P档电脑版 (261104-B)"
     }
-
-
-    
-    
-    
   ]
 }

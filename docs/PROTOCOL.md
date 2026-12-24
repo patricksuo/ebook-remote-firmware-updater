@@ -8,7 +8,7 @@ The page turners use a Bluetrum (中科蓝讯) BLE chip. Updates go through the 
 `GET https://diykey-1426533931.cos.ap-guangzhou.myqcloud.com/firmware_manifest.json`
 
 ```json
-{"firmwares": [{"version": "v1.0.0", "date": "2026-10-30", "url": "https://…/HBTR002-XTE-2026(10.30).fot",
+{"firmwares": [{"version": "v1.0.0", "date": "2026-12-24", "url": "https://…/HBTR002-XTE (261030-B).fot",
                 "size": 97280, "description": "…"}]}
 ```
 
@@ -53,7 +53,7 @@ Each frame carries 512 bytes of the file. Counters start at `zz = 3`, `endZz = 4
 | `00` | OK, send the next frame |
 | `FF` | done; the device reboots |
 | `01` | same firmware as installed |
-| `02` | **key mismatch**: file built for another chip batch (e.g. a 2025 file on a 2026 unit). Rejected, nothing installed |
+| `02` | **key mismatch**: file built for another chip batch (e.g. an A file on a B unit). Rejected, nothing installed |
 | `0B` | CRC error |
 | `40` | sequence error, also seen when the device is still in transfer mode from an earlier session |
 | `41` | length error |
@@ -67,10 +67,10 @@ within about 60 s, or when switched off and on. Run the whole sequence in one co
 |---|---|---|
 | 0x00 | 4 | `POT\0` |
 | 0x04 | 4 | file length − 8 |
-| 0x18 | 2 | build fingerprint (the same in the 2025 and 2026 files of one build) |
-| 0x1E | 6 | **batch key**: `D9 EE 33 1E 6B 04` = 2025, `7E 2B 16 76 68 E0` = 2026 |
+| 0x18 | 2 | build fingerprint (the same in the A and B files of one build) |
+| 0x1E | 6 | **batch key**: `D9 EE 33 1E 6B 04` = A (2025), `7E 2B 16 76 68 E0` = B (2026) |
 
-The 2025 and 2026 files of the same firmware differ only in the batch key and a few header checksums.
+The A and B files of the same build differ only in the batch key and a few header checksums.
 The program itself is encrypted and identical in both.
 
 ## Modes of the HBTR002-XTE firmware

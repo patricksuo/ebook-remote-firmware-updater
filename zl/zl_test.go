@@ -25,7 +25,7 @@ func fakeFirmware(n int) []byte {
 }
 
 func TestFramesLayout(t *testing.T) {
-	file := fakeFirmware(97280) // same size as HBTR002-XTE-2026(10.30).fot → 190 frames
+	file := fakeFirmware(97280) // same size as HBTR002-XTE (261030-B).fot → 190 frames
 	fr := Frames(file, 0)
 	if len(fr) != 190 {
 		t.Fatalf("frames = %d, want 190", len(fr))
@@ -215,12 +215,12 @@ func TestCatalogueRules(t *testing.T) {
 	if got := Variant("HBTR002-XTE3"); got != "XTE" {
 		t.Errorf("Variant = %q", got)
 	}
-	if n := len(Candidates(m.Firmwares, "HBTR002-XTE3")); n != 5 {
-		t.Errorf("candidates = %d, want 5 (KD, X-2025, X-2026, XTE-2025, XTE-2026)", n)
+	if n := len(Candidates(m.Firmwares, "HBTR002-XTE3")); n != 7 {
+		t.Errorf("candidates = %d, want 7 (E, KD, X A/B, XKE, XTE A/B)", n)
 	}
 	// Same hardware (XTE and X) → all series files stay listed, like the mini-program.
-	if n := len(Compatible(m.Firmwares, "HBTR002-XTE3")); n != 5 {
-		t.Errorf("HBTR002-XTE3 compatible = %d, want 5", n)
+	if n := len(Compatible(m.Firmwares, "HBTR002-XTE3")); n != 7 {
+		t.Errorf("HBTR002-XTE3 compatible = %d, want 7", n)
 	}
 	// Kobo hardware: the Xteink-only XT files are hidden, Kindle (E) files are listed.
 	for _, f := range Compatible(m.Firmwares, "HBTR001-K") {
@@ -252,11 +252,11 @@ func TestReadVersion(t *testing.T) {
 
 func TestBuildKey(t *testing.T) {
 	for in, want := range map[string]string{
-		"HBTR002-XTE-2026(10.30).fot":     "HBTR002-XTE(10.30)",
-		"HBTR002-XTE-2025(10.30).fot":     "HBTR002-XTE(10.30)",
-		"HBTR003-KD-2026.fot":             "HBTR003-KD",
-		"HBTR001-K-2025-长按小按键锁屏.fot":      "HBTR001-K-长按小按键锁屏",
-		"Smart 1-EMP-Kindle-20261030.fot": "Smart 1-EMP-Kindle-20261030",
+		"HBTR002-XTE (261030-B).fot":           "HBTR002-XTE (261030)",
+		"HBTR002-XTE (261030-A).fot":           "HBTR002-XTE (261030)",
+		"HBTR003-KD (261205-B).fot":            "HBTR003-KD (261205)",
+		"HBTR001-K 小键长按锁屏 (260806-A).fot":      "HBTR001-K 小键长按锁屏 (260806)",
+		"Smart 1-EMP P档Kindle版 (261109-B).fot": "Smart 1-EMP P档Kindle版 (261109)",
 	} {
 		if got := BuildKey(in); got != want {
 			t.Errorf("BuildKey(%q) = %q, want %q", in, got, want)
@@ -288,19 +288,21 @@ func TestMode(t *testing.T) {
 func TestEditions(t *testing.T) {
 	f := func(n string) Firmware { return Firmware{URL: "https://x/" + n} }
 	for name, want := range map[string]string{
-		"HBTR002-X-2026(11.01).fot":       "X",
-		"HBTR002-XTE-2025(10.30).fot":     "XTE",
-		"HBTR002-KD.fot":                  "KD",
-		"HBTR003-KD-2026.fot":             "KD",
-		"HBTR001-2025-长按小按键5秒重置蓝牙.fot":    "",
-		"HBTR001-K-2026-长按小按键锁屏.fot":      "K",
-		"Smart 1-EMP-Kindle-20261030.fot": "EMP",
+		"HBTR002-X (261224-B).fot":             "X",
+		"HBTR002-XTE (261030-A).fot":           "XTE",
+		"HBTR002-XKE (261212-B).fot":           "XKE",
+		"HBTR002-E (261201-B).fot":             "E",
+		"HBTR002-KD (261205-B).fot":            "KD",
+		"HBTR003-KD (261205-B).fot":            "KD",
+		"HBTR001 小键长按5秒重置蓝牙 (260803-A).fot":    "",
+		"HBTR001-K 小键长按锁屏 (260806-B).fot":      "K",
+		"Smart 1-EMP P档Kindle版 (261109-B).fot": "EMP",
 	} {
 		if got := FileVariant(f(name)); got != want {
 			t.Errorf("FileVariant(%s) = %q, want %q", name, got, want)
 		}
 	}
-	if !OtherEdition(f("HBTR002-X-2026(11.01).fot"), "HBTR002-XTE3") || OtherEdition(f("HBTR002-XTE-2026(10.30).fot"), "HBTR002-XT") {
+	if !OtherEdition(f("HBTR002-X (261224-B).fot"), "HBTR002-XTE3") || OtherEdition(f("HBTR002-XTE (261030-B).fot"), "HBTR002-XT") {
 		t.Error("OtherEdition")
 	}
 	if Variant("HBTR001-XT") != "XT" {
@@ -314,13 +316,13 @@ func TestFitHBTR001Hardware(t *testing.T) {
 		file, device string
 		want         Fit
 	}{
-		{"HBTR001-K-2026-长按小按键锁屏.fot", "HBTR001-K", FitSame},
-		{"HBTR001-E-2026(10.30).fot", "HBTR001-K", FitOtherEdition}, // Kobo ↔ Kindle: same hardware
-		{"HBTR001-K-2026-长按小按键锁屏.fot", "HBTR001-E", FitOtherEdition},
-		{"HBTR001-XT-2026-长按小按键5秒重置蓝牙.fot", "HBTR001-K", FitIncompatible}, // Xteink hardware differs
-		{"HBTR001-E-2026(10.30).fot", "HBTR001-XT", FitIncompatible},
-		{"HBTR001-2026-长按小按键5秒重置蓝牙.fot", "HBTR001-K", FitOtherEdition}, // unknown: warn only
-		{"HBTR002-X-2026(11.01).fot", "HBTR002-XTE3", FitOtherEdition},
+		{"HBTR001-K 小键长按锁屏 (260806-B).fot", "HBTR001-K", FitSame},
+		{"HBTR001-E (261030-B).fot", "HBTR001-K", FitOtherEdition}, // Kobo ↔ Kindle: same hardware
+		{"HBTR001-K 小键长按锁屏 (260806-B).fot", "HBTR001-E", FitOtherEdition},
+		{"HBTR001-XT 小键长按5秒重置蓝牙 (260803-B).fot", "HBTR001-K", FitIncompatible}, // Xteink hardware differs
+		{"HBTR001-E (261030-B).fot", "HBTR001-XT", FitIncompatible},
+		{"HBTR001 小键长按5秒重置蓝牙 (260803-B).fot", "HBTR001-K", FitOtherEdition}, // unknown: warn only
+		{"HBTR002-X (261224-B).fot", "HBTR002-XTE3", FitOtherEdition},
 	}
 	for _, c := range cases {
 		if got := FitFor(f(c.file), c.device); got != c.want {
@@ -336,7 +338,7 @@ func TestFetchUsesMakersFileAndChecksIt(t *testing.T) {
 	serve := good
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write(serve) }))
 	defer srv.Close()
-	f := Firmware{URL: srv.URL + "/HBTR001-E-2025(10.30).fot"}
+	f := Firmware{URL: srv.URL + "/HBTR001-E (261030-A).fot"}
 
 	// A complete file that differs from the checked copy (the maker updated it) is still used.
 	data, note, err := Fetch(f)

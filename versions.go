@@ -11,7 +11,7 @@ import (
 
 // versionDB remembers which firmware version (INFO_DEV_VER) each catalogue build reports once flashed.
 // The catalogue has no real version numbers, and the version string sits in the encrypted part of the file,
-// so the only way to learn it is to read the device after an update. Keyed by zl.BuildKey (year ignored).
+// so the only way to learn it is to read the device after an update. Keyed by zl.BuildKey (batch letter ignored).
 type versionDB struct {
 	mu   sync.Mutex
 	path string
@@ -20,8 +20,8 @@ type versionDB struct {
 
 // Seen on real hardware (2026-11-02).
 var seedVersions = map[string]uint16{
-	"HBTR002-XTE(10.30)": 0x1090, // V1.0.9
-	"HBTR002-X(11.01)":   0x1070, // V1.0.7 — the same number as the XTE device's factory firmware: version
+	"HBTR002-XTE (261030)": 0x1090, // V1.0.9 (the file was then named HBTR002-XTE-2025/2026(10.30); same bytes)
+	"HBTR002-X(11.01)":     0x1070, // V1.0.7 — the same number as the XTE device's factory firmware: version
 	// numbers are per edition, not unique across editions
 }
 

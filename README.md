@@ -19,8 +19,7 @@ No Mac? For these 智联纵维 HBTR remotes, use the maker's official WeChat min
 
 - I'm not affiliated with the maker, but I'm not neutral either: I run a Shopify store
   that sells their HBTR page turners, and I buy from them directly.
-- I mostly test firmware switching on an HBTR002-XTE. I plan to test the HBTR001-K and the HBTR003-X next.
-  If you have one of these and want to try before I do, you're welcome to, at your own risk, and please share the result.
+- I mostly test firmware switching on an HBTR002-XTE. I've also updated an HBTR001-K and an HBTR003-X with this app.
 - I'd like to add support for Hanlinyue (翰林阅) page turners too. Until then, they can be updated with a phone app
   from their chip maker: [Hanlinyue's official guide](docs/HANLINYUE.md) (translated; I don't own one, so it's unverified).
 
@@ -48,16 +47,16 @@ Availability is as of November 2026.
 
 | Edition | On Amazon? | With a Kindle | Status | How I know |
 |---|---|---|---|---|
-| E (Kindle) | Coming soon (per the maker) | Works out of the box | ✅ Verified | Sold by the maker as the Kindle edition |
-| K (Kobo) | Yes | After updating to `HBTR001-E` | 🟢 Reported | Reddit users did it with the official WeChat mini-program ([example](https://www.reddit.com/r/kindle/comments/1xl9tiz/comment/19rzosvw6l1l0/)); the maker confirms K → E. Not yet tested with this app |
-| Phone edition (no suffix), shows up as `HBTR001` | Unknown | After updating to `HBTR001-E` | ✅ Verified | The maker confirms HBTR001 → E. A r/kindle member did it with this app, using `HBTR001-E 2026`. Its original firmware (`HBTR001-2025/2026`) is still in the maker's list, so you can go back |
+| E (Kindle) | Coming soon (per the maker, November 2026) | Works out of the box | ✅ Verified | Sold by the maker as the Kindle edition |
+| K (Kobo) | Yes | After updating to `HBTR001-E` | ✅ Verified | Reddit users did it with the official WeChat mini-program ([example](https://www.reddit.com/r/kindle/comments/1xl9tiz/comment/19rzosvw6l1l0/)); the maker confirms K → E. I've done it with this app |
+| Phone edition (no suffix), shows up as `HBTR001` | Unknown | After updating to `HBTR001-E` | ✅ Verified | The maker confirms HBTR001 → E. A r/kindle member did it with this app, using the B file (then named `HBTR001-E-2026`). Its original firmware (`HBTR001 小键长按5秒重置蓝牙`) is still in the maker's list, so you can go back |
 | Xteink: Amazon "Bluetooth Page Turner Clicker for XTEINK X4 E-Book Reader", shows up as `XT01` | Yes | — | ❌ No | The maker says no: it's Xteink-only hardware. The Amazon listing itself says to pair with "XT01". [A Reddit user](https://www.reddit.com/r/kindle/comments/1xam01u/comment/19s0igvdvu2de/) found no firmware for it in the official mini-program |
 
 ### HBTR002 · Ergo
 
 | Edition | On Amazon? | With a Kindle | Status | How I know |
 |---|---|---|---|---|
-| E (Kindle) | Coming soon (per the maker) | Works out of the box | ✅ Verified | The maker's announcement; not out yet |
+| E (Kindle) | Coming soon (per the maker) | Works out of the box | ✅ Verified | The maker's Kindle edition. Its firmware is in the maker's list since December 2026 (B file only) |
 | XTE (3 modes) | No (sold in China only, AFAIK) | Works out of the box | ✅ Verified | Pairs with a Kindle; I've also switched it to other firmware and back with this app |
 | XT (older Xteink edition) | No | After updating to `HBTR002-XTE` | 🟢 Reported | The maker's reply to an HBTR002-XT owner: install 002-XTE in the mini-program |
 
@@ -65,16 +64,17 @@ Availability is as of November 2026.
 
 | Edition | On Amazon? | With a Kindle | Status | How I know |
 |---|---|---|---|---|
-| E (Kindle) | Coming soon (per the maker) | Works out of the box | ✅ Verified | The maker's announcement; not out yet |
+| E (Kindle) | Coming soon (per the maker) | Works out of the box | ✅ Verified | The maker's Kindle edition. Its firmware is in the maker's list since December 2026 (B file only) |
 | XTE (3 modes) | No (sold in China only, AFAIK) | Works out of the box | ✅ Verified | Pairs with a Kindle out of the box |
-| X (phone & tablet / "TikTok") | Yes | After updating to `HBTR003-XTE` (one-way) | 🟢 Reported | The maker confirms the HBTR003 on Amazon (sold as a TikTok scrolling remote / page turner) is the HBTR003-X sold in China, which can be updated to HBTR003-XTE. Not yet tested with this app. **There's no HBTR003-X firmware to go back to: you lose the phone swipe modes for good.** |
+| X (phone & tablet / "TikTok") | Yes | After updating to `HBTR003-XTE` | ✅ Verified | The maker confirms the HBTR003 on Amazon (sold as a TikTok scrolling remote / page turner) is the HBTR003-X sold in China, which can be updated to HBTR003-XTE. I've done it with this app. You lose the phone swipe modes; to go back, install `HBTR003-X`, which the maker has since added to its list |
 
 **Which Kindles work:** Kindle (2024), Kindle Paperwhite (12th gen), Kindle Colorsoft, Kindle Scribe (2024), the 2026
 Kindles, and the Kindle Scribe (2022), with Kindle software 5.20.1.0.2 or later. As far as I know, older Kindles don't
 support Bluetooth page turners yet. To find your model, open *Settings › Device Options › Device Info* on the Kindle.
 Jailbroken Kindles on older software need Bluetooth/key-mapping plugins instead.
 
-In firmware names, `(10.30)` is the maker's build label (it looks like a date), not a version number.
+In firmware names such as `HBTR001-E (261030-B)`, `261030` is the maker's build label (it looks like a date) and the letter is
+the chip batch. The maker renamed its files in December 2026: `-2025(10.30)` became `(261030-A)`, `-2026(10.30)` became `(261030-B)`.
 
 ### After the update
 
@@ -82,6 +82,8 @@ In firmware names, `(10.30)` is the maker's build label (it looks like a date), 
   as long as the maker keeps that file in its list.
 - **HBTR002/HBTR003-XTE** has 3 modes on the slide switch: **position marked up/down (↕) = Kindle**, left/right (↔) = Xteink,
   volume = Android readers (volume-key page turning).
+- **Kobo on an Ergo:** the maker now has `HBTR002-XKE`, with Kindle, Kobo and Android (volume-key) modes and no Xteink mode.
+  It only comes in a B file, so a remote from the A batch can't install it. I haven't tried it with a Kobo.
 - **iPhone/iPad and TikTok-style swiping**: the XTE firmware has no touch-swipe mode. The phone edition (`HBTR002-X`)
   swipes (up/down for short videos, left/right for reading); per the maker's manual, iOS needs
   *Settings › Accessibility › Zoom* turned on for that.
@@ -118,9 +120,9 @@ In firmware names, `(10.30)` is the maker's build label (it looks like a date), 
 2. **Get the remote ready.** Switch it on, with enough battery. If it's paired to a phone, Kindle or Mac, **forget it there
    first**: it only shows up while it isn't connected to anything.
 3. **Choose your remote** in the app. *Check* is read-only.
-4. **Choose the firmware** from the tables above. Most files come in a `-2025` and a `-2026` version: the same program
+4. **Choose the firmware** from the tables above. Most files come in an `-A` and a `-B` version: the same firmware
    for two production batches of the chip, and you can't tell the batch from the outside.
-   **Try 2026 first; if the update stops right away with "key mismatch", install 2025.**
+   **Try B first; if the update stops right away with "key mismatch", install A.**
 5. **Click Install.** It takes about 20 seconds; keep the remote next to the Mac and don't press its buttons.
    The remote restarts by itself. If macOS asks whether to connect the remote, either answer works for the update.
 6. **Pair it with your Kindle:** forget the remote in the Mac's Bluetooth settings, put an XTE remote in the ↕ position,
@@ -130,7 +132,7 @@ In firmware names, `(10.30)` is the maker's build label (it looks like a date), 
 
 - **The app doesn't find the remote.** Press a button to wake it. Make sure it isn't connected to a phone or Kindle
   (turn their Bluetooth off for a moment). Check that the app is allowed in *System Settings › Privacy & Security › Bluetooth*.
-- **"key mismatch".** The file is for the other chip batch. Nothing was installed; choose the other year (2025 ↔ 2026).
+- **"key mismatch".** The file is for the other chip batch. Nothing was installed; choose the other letter (A ↔ B).
   If both are refused, your remote is a different edition than you think: check the tables above.
 - **The update stopped halfway** (timeout, disconnected). Turn the remote off and on, then install again. It
   continues where it stopped.
@@ -185,5 +187,5 @@ repository and are downloaded from the maker's server when you install them.
 
 If you update a remote marked 🟢 Reported, please open an issue with:
 - the Bluetooth name before and after,
-- which file you installed (2025 or 2026) and whether it worked,
+- which file you installed (A or B) and whether it worked,
 - where you bought it.

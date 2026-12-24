@@ -74,7 +74,7 @@ func TestViewFlow(t *testing.T) {
 	a.scanning = false
 	checked(a)
 	a.pickDefaultFirmware()
-	tt.SetSize(720, 1500)
+	tt.SetSize(720, 1800)
 	tt.Frame()
 	if a.fwName != "" {
 		t.Errorf("2025/2026: nothing should be preselected, got %q", a.fwName)
@@ -82,23 +82,23 @@ func TestViewFlow(t *testing.T) {
 	if !tt.HasText("Choose a firmware file above.") {
 		t.Errorf("install should wait for a firmware choice: %q", tt.Texts())
 	}
-	for _, s := range []string{"HBTR002-XTE-2025(10.30)", "HBTR002-XTE-2026(10.30)", "HBTR002-KD", "HBTR002-X-2026(11.01)", "Published 2026-10-26 · V1.0.9"} {
+	for _, s := range []string{"HBTR002-XTE (261030-A)", "HBTR002-XTE (261030-B)", "HBTR002-KD", "HBTR002-X (261224-B)", "Published 2026-12-24 · V1.0.9"} {
 		if !tt.HasText(s) {
 			t.Errorf("missing %q", s)
 		}
 	}
-	if err := tt.Click("HBTR002-XTE-2026(10.30)"); err != nil {
+	if err := tt.Click("HBTR002-XTE (261030-B)"); err != nil {
 		t.Fatal(err)
 	}
-	if a.fwName != "HBTR002-XTE-2026(10.30).fot" {
+	if a.fwName != "HBTR002-XTE (261030-B).fot" {
 		t.Fatalf("fwName = %q", a.fwName)
 	}
 	snapshot(t, tt, "2-ready")
 
-	if err := tt.Click("Install HBTR002-XTE-2026(10.30)"); err != nil {
+	if err := tt.Click("Install HBTR002-XTE (261030-B)"); err != nil {
 		t.Fatal(err)
 	}
-	if !a.confirming || !tt.HasText("Install HBTR002-XTE-2026(10.30)?") {
+	if !a.confirming || !tt.HasText("Install HBTR002-XTE (261030-B)?") {
 		t.Fatalf("confirmation not shown: %q", tt.Texts())
 	}
 	snapshot(t, tt, "3-confirm")
@@ -121,7 +121,7 @@ func TestViewFlow(t *testing.T) {
 	snapshot(t, tt, "5-failed")
 
 	a.failed, a.done, a.progress = "", true, 1
-	a.status = "Installed HBTR002-XTE-2026(10.30) in 15 s."
+	a.status = "Installed HBTR002-XTE (261030-B) in 15 s."
 	a.version = &zl.Version{Code: 0x1090}
 	tt.Frame()
 	for _, s := range []string{"Update complete", "The page turner now reports V1.0.9.", "Open Bluetooth Settings"} {
@@ -129,7 +129,7 @@ func TestViewFlow(t *testing.T) {
 			t.Errorf("success panel missing %q", s)
 		}
 	}
-	if tt.HasText("Install HBTR002-XTE-2026(10.30)") {
+	if tt.HasText("Install HBTR002-XTE (261030-B)") {
 		t.Error("no install button after success")
 	}
 	snapshot(t, tt, "6-done")
@@ -142,12 +142,12 @@ func TestViewCheckFailedBlocksInstall(t *testing.T) {
 	a := testApp(t)
 	checked(a)
 	a.check.maxWrite = 182
-	a.fwName = "HBTR002-XTE-2026(10.30).fot"
+	a.fwName = "HBTR002-XTE (261030-B).fot"
 	tt := ui.NewTester(a.view, 720, 1100)
 	if !tt.HasText("The device check didn't pass.") {
 		t.Fatalf("small MTU should block the install: %q", tt.Texts())
 	}
-	_ = tt.Click("Install HBTR002-XTE-2026(10.30)")
+	_ = tt.Click("Install HBTR002-XTE (261030-B)")
 	if a.confirming {
 		t.Fatal("disabled button opened the confirmation")
 	}
@@ -162,21 +162,21 @@ func TestViewVersion(t *testing.T) {
 	}
 	a.version = &zl.Version{Code: 0x1090}
 	a.busyUntil = time.Now().Add(30 * time.Second)
-	a.fwName = "HBTR002-XTE-2026(10.30).fot"
+	a.fwName = "HBTR002-XTE (261030-B).fot"
 	tt.Frame()
-	for _, s := range []string{"V1.0.9", "HBTR002-XTE(10.30)", "On device"} {
+	for _, s := range []string{"V1.0.9", "HBTR002-XTE (261030)", "On device"} {
 		if !tt.HasText(s) {
 			t.Errorf("missing %q in %q", s, tt.Texts())
 		}
 	}
 	snapshot(t, tt, "7-version-busy")
-	_ = tt.Click("Install HBTR002-XTE-2026(10.30)")
+	_ = tt.Click("Install HBTR002-XTE (261030-B)")
 	if a.confirming {
 		t.Fatal("install allowed while the device is still in update mode")
 	}
 	a.busyUntil = time.Time{}
 	tt.Frame()
-	if err := tt.Click("Install HBTR002-XTE-2026(10.30)"); err != nil || !a.confirming {
+	if err := tt.Click("Install HBTR002-XTE (261030-B)"); err != nil || !a.confirming {
 		t.Fatalf("install not allowed after the busy window: %v", err)
 	}
 
@@ -192,27 +192,27 @@ func TestViewVersion(t *testing.T) {
 func TestVersionDB(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "v.json")
 	db := openVersionDB(p)
-	if v, ok := db.get("HBTR002-XTE-2025(10.30).fot"); !ok || v.Code != 0x1090 {
+	if v, ok := db.get("HBTR002-XTE (261030-A).fot"); !ok || v.Code != 0x1090 {
 		t.Fatal("seed missing for the 2025 twin")
 	}
-	if err := db.set("HBTR002-X-2026(11.01).fot", 0x10A0); err != nil {
+	if err := db.set("HBTR002-X (261224-B).fot", 0x10A0); err != nil {
 		t.Fatal(err)
 	}
 	db2 := openVersionDB(p) // reload from disk
-	if v, ok := db2.get("HBTR002-X-2025(11.01).fot"); !ok || v.Code != 0x10A0 {
+	if v, ok := db2.get("HBTR002-X (261224-A).fot"); !ok || v.Code != 0x10A0 {
 		t.Fatalf("learned version not persisted/shared with the twin: %v %v", v, ok)
 	}
 }
 
 func TestVariantNote(t *testing.T) {
 	for name, want := range map[string]string{
-		"HBTR001-E-2025(10.30).fot":       variantNotes["HBTR001-E"],
-		"HBTR001-E-2026(10.30).fot":       variantNotes["HBTR001-E"],
-		"HBTR002-XTE-2026(10.30).fot":     "3 modes: Kindle (2024+ Kindles, software 5.20.1+), Android (volume keys), Xteink readers",
-		"HBTR002-X-2026(11.01).fot":       "Phone & tablet edition: iOS, Android, HarmonyOS; e-ink only Hanvon, Boox, Bigme, Hisense. No Kindle mode",
-		"HBTR001-2025-长按小按键5秒重置蓝牙.fot":    variantNotes["HBTR001"], // plain series name, not shadowed by -E/-K/-XT
-		"HBTR001-XT-2025-长按小按键5秒重置蓝牙.fot": "Xteink (阅星瞳) readers (separate hardware: only XT firmware)",
-		"HBTR001-K-2026-长按小按键锁屏.fot":      "Kobo readers (Kobo/Kindle hardware: can switch to HBTR001-E)",
+		"HBTR001-E (261030-A).fot":             variantNotes["HBTR001-E"],
+		"HBTR001-E (261030-B).fot":             variantNotes["HBTR001-E"],
+		"HBTR002-XTE (261030-B).fot":           "3 modes: Kindle (2024+ Kindles, software 5.20.1+), Android (volume keys), Xteink readers",
+		"HBTR002-X (261224-B).fot":             "Phone & tablet edition: iOS, Android, HarmonyOS; e-ink only Hanvon, Boox, Bigme, Hisense. No Kindle mode",
+		"HBTR001 小键长按5秒重置蓝牙 (260803-A).fot":    variantNotes["HBTR001"], // plain series name, not shadowed by -E/-K/-XT
+		"HBTR001-XT 小键长按5秒重置蓝牙 (260803-A).fot": "Xteink (阅星瞳) readers (separate hardware: only XT firmware)",
+		"HBTR001-K 小键长按锁屏 (260806-B).fot":      "Kobo readers (Kobo/Kindle hardware: can switch to HBTR001-E)",
 	} {
 		f := zl.Firmware{URL: "https://x/" + name}
 		if got := variantNote(f); got != want {
@@ -228,14 +228,14 @@ func TestViewOtherEdition(t *testing.T) {
 	if !tt.HasText("Different edition") || !tt.HasText("Phone & tablet edition: iOS, Android, HarmonyOS; e-ink only Hanvon, Boox, Bigme, Hisense. No Kindle mode") {
 		t.Fatalf("X edition not flagged: %q", tt.Texts())
 	}
-	a.fwName = "HBTR002-X-2026(11.01).fot"
+	a.fwName = "HBTR002-X (261224-B).fot"
 	tt.Frame()
-	if err := tt.Click("Install HBTR002-X-2026(11.01)"); err != nil {
+	if err := tt.Click("Install HBTR002-X (261224-B)"); err != nil {
 		t.Fatal(err)
 	}
 	found := false
 	for _, s := range tt.Texts() {
-		if strings.HasPrefix(s, "Warning: HBTR002-X-2026(11.01) is a different edition") {
+		if strings.HasPrefix(s, "Warning: HBTR002-X (261224-B) is a different edition") {
 			found = true
 		}
 	}
@@ -275,12 +275,12 @@ func TestViewIncompatibleHardware(t *testing.T) {
 	a.selectedID = "K"
 	a.check = &checkResult{writeOK: true, notifyOK: true, maxWrite: 509}
 	tt := ui.NewTester(a.view, 720, 2000)
-	if tt.HasText("HBTR001-XT-2026-长按小按键5秒重置蓝牙") || !tt.HasText("HBTR001-E-2026(10.30)") || !tt.HasText("Different edition") {
+	if tt.HasText("HBTR001-XT 小键长按5秒重置蓝牙 (260803-B)") || !tt.HasText("HBTR001-E (261030-B)") || !tt.HasText("Different edition") {
 		t.Fatalf("Xteink-hardware files must be hidden, Kindle files listed: %q", tt.Texts())
 	}
-	a.fwName = "HBTR001-E-2026(10.30).fot" // Kobo → Kindle: allowed with a warning
+	a.fwName = "HBTR001-E (261030-B).fot" // Kobo → Kindle: allowed with a warning
 	tt.Frame()
-	if err := tt.Click("Install HBTR001-E-2026(10.30)"); err != nil || !a.confirming {
+	if err := tt.Click("Install HBTR001-E (261030-B)"); err != nil || !a.confirming {
 		t.Fatalf("Kobo→Kindle should be allowed: %v", err)
 	}
 	snapshot(t, tt, "10-hbtr001")
@@ -291,7 +291,10 @@ func TestVersionNumbersRepeatAcrossEditions(t *testing.T) {
 	checked(a) // HBTR002-XTE3
 	a.version = &zl.Version{Code: 0x1070}
 	tt := ui.NewTester(a.view, 720, 1600)
-	// V1.0.7 is also HBTR002-X(11.01), but this device runs the XTE edition: don't claim X is installed.
+	if err := a.versions.set("HBTR002-X (261224-B).fot", 0x1070); err != nil {
+		t.Fatal(err)
+	}
+	// V1.0.7 is also an HBTR002-X build here, but this device runs the XTE edition: don't claim X is installed.
 	if !tt.HasText("build not known yet") || tt.HasText("On device") {
 		t.Fatalf("XTE device with V1.0.7 must not be labelled as X: %q", tt.Texts())
 	}
@@ -299,7 +302,7 @@ func TestVersionNumbersRepeatAcrossEditions(t *testing.T) {
 	a.devices["X"] = &device{Advertisement: ble.Advertisement{ID: "X", Name: "HBTR002-X"}, seen: time.Now()}
 	a.selectedID = "X"
 	tt.Frame()
-	if !tt.HasText("HBTR002-X(11.01)") || !tt.HasText("On device") {
+	if !tt.HasText("HBTR002-X (261224)") || !tt.HasText("On device") {
 		t.Fatalf("X device with V1.0.7 should show the X build: %q", tt.Texts())
 	}
 }
